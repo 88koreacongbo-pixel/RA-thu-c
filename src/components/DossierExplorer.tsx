@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowRight,
   Building2,
   CheckSquare,
+  Download,
   FileCheck2,
+  GraduationCap,
   Info,
   Square,
 } from 'lucide-react';
@@ -12,6 +15,55 @@ import {
   type DossierItem,
   type DossierTrackId,
 } from '../data/dossierStructure';
+import { DOSSIER_TEMPLATES } from '../data/handsOnTemplatesAndLessons';
+import { DossierVisual, type DossierVisualId } from './DossierVisuals';
+
+const ITEM_VISUAL_MAP: Record<string, DossierVisualId> = {
+  'p1-don-dk': 'admin-form',
+  'p1-giay-uy-quyen': 'admin-form',
+  'p1-cpp-gmp': 'cpp-who',
+  'p1-nhan-hdsd': 'label-rx',
+  'p2-s-api': 'hplc-chromatogram',
+  'p2-p1-p2': 'actd-tree',
+  'p2-p3': 'actd-tree',
+  'p2-p5': 'hplc-chromatogram',
+  'p2-p8': 'stability-ivb',
+  'p3-preclinical': 'actd-tree',
+  'p4-clinical-be': 'actd-tree',
+  'ct-don-muc-luc': 'admin-form',
+  'ct-gmp-phaply': 'cpp-who',
+  'ct-nhan-hdsd': 'label-rx',
+  'ct-nguon-goc-dl': 'hplc-chromatogram',
+  'ct-qt-tccs': 'stability-ivb',
+  'ct-an-toan-hieu-qua': 'actd-tree',
+  'dl-cao-chiet': 'hplc-chromatogram',
+  'dl-y-van': 'actd-tree',
+  'tdbs-bang-so-sanh': 'admin-form',
+  'tdbs-du-lieu-chung-minh': 'stability-ivb',
+};
+
+const ITEM_TEMPLATE_MAP: Record<string, string> = {
+  'p1-don-dk': 'tpl-don-dk',
+  'p1-giay-uy-quyen': 'tpl-loa',
+  'p1-nhan-hdsd': 'tpl-hdsd-15',
+  'p2-p5': 'tpl-tccs-p5',
+  'p2-p8': 'tpl-cam-ket-p8',
+  'ct-don-muc-luc': 'tpl-don-dk',
+  'ct-nhan-hdsd': 'tpl-hdsd-15',
+  'tdbs-bang-so-sanh': 'tpl-giai-trinh',
+};
+
+function downloadTemplate(filename: string, content: string) {
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
 
 interface DossierExplorerProps {
   activeTrackId: DossierTrackId;
@@ -339,6 +391,60 @@ export const DossierExplorer: React.FC<DossierExplorerProps> = ({
                     {selectedItem.beginnerTip}
                   </p>
                 </div>
+
+                {/* Embedded Visual Example for this Document */}
+                <DossierVisual
+                  visualId={ITEM_VISUAL_MAP[selectedItem.id] ?? 'actd-tree'}
+                />
+
+                {/* Matching Template Download + Jump to Hands-On Academy */}
+                {(() => {
+                  const matchedTplId = ITEM_TEMPLATE_MAP[selectedItem.id];
+                  const matchedTpl = matchedTplId
+                    ? DOSSIER_TEMPLATES.find((t) => t.id === matchedTplId)
+                    : undefined;
+                  return (
+                    <div className="p-4 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="text-xs">
+                        <div className="font-semibold text-teal-300 flex items-center gap-1.5">
+                          <GraduationCap className="w-4 h-4" />
+                          {matchedTpl
+                            ? `Biểu mẫu chuẩn đi kèm: ${matchedTpl.title}`
+                            : 'Học chi tiết từng bước (Cầm tay chỉ việc)'}
+                        </div>
+                        <p className="text-slate-300 mt-0.5">
+                          {matchedTpl
+                            ? 'Tải mẫu về thực hành ngay hoặc học hướng dẫn điền từng ô ở lớp Cầm tay chỉ việc bên dưới.'
+                            : 'Xem 7 bài học từng bước, 6 biểu mẫu tải về và 6 hình minh họa ngay bên dưới.'}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        {matchedTpl && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              downloadTemplate(
+                                matchedTpl.fileName,
+                                matchedTpl.content
+                              )
+                            }
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white text-slate-900 hover:bg-teal-50 rounded-lg transition-colors"
+                          >
+                            <Download className="w-3.5 h-3.5" />
+                            Tải biểu mẫu
+                          </button>
+                        )}
+                        <a
+                          href="#cam-tay-chi-viec"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold bg-teal-700 hover:bg-teal-600 text-white rounded-lg transition-colors"
+                        >
+                          Vào lớp dạy chi tiết
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
             </div>
           )}

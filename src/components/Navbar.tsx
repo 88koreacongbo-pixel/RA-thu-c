@@ -8,6 +8,7 @@ export type NavSectionId =
   | 'phan-loai'
   | 'ho-so-mau'
   | 'cau-truc'
+  | 'cam-tay-chi-viec'
   | 'bo-sung'
   | 'cv-phong-van'
   | 'thuc-hanh';
@@ -18,11 +19,11 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS: { id: NavSectionId; label: string }[] = [
-  { id: 'van-ban', label: 'Luật & So sánh' },
+  { id: 'van-ban', label: 'Luật mới' },
   { id: 'ich-phap-ly', label: 'ICH & Pháp lý' },
-  { id: 'phan-loai', label: 'Phân loại' },
   { id: 'ho-so-mau', label: 'Hồ sơ mẫu' },
   { id: 'cau-truc', label: 'Cấu trúc' },
+  { id: 'cam-tay-chi-viec', label: 'Cầm tay chỉ việc' },
   { id: 'cv-phong-van', label: 'CV & PV' },
   { id: 'thuc-hanh', label: 'Bài tập & AI' },
 ];

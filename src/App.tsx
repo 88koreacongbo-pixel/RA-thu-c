@@ -6,6 +6,7 @@ import { IchLegalSection } from './components/IchLegalSection';
 import { ClassificationLab } from './components/ClassificationLab';
 import { DossierExamplesAndFormsSection } from './components/DossierExamplesAndFormsSection';
 import { DossierExplorer } from './components/DossierExplorer';
+import { HandsOnAcademySection } from './components/HandsOnAcademySection';
 import { SupplementationGuide } from './components/SupplementationGuide';
 import { CvInterviewSection } from './components/CvInterviewSection';
 import { PracticeStudio, type StudioTab } from './components/PracticeStudio';
@@ -173,6 +174,7 @@ export function App() {
       'phan-loai',
       'ho-so-mau',
       'cau-truc',
+      'cam-tay-chi-viec',
       'bo-sung',
       'cv-phong-van',
       'thuc-hanh',
@@ -332,6 +334,8 @@ export function App() {
           onToggleCheckedItem={handleToggleCheckedItem}
           onResetTrackChecklist={handleResetTrackChecklist}
         />
+
+        <HandsOnAcademySection />
 
         <SupplementationGuide />
 
