@@ -2,9 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Navbar, type NavSectionId } from './components/Navbar';
 import { HeroOverview } from './components/HeroOverview';
 import { RegulationsSection } from './components/RegulationsSection';
+import { IchLegalSection } from './components/IchLegalSection';
 import { ClassificationLab } from './components/ClassificationLab';
+import { DossierExamplesAndFormsSection } from './components/DossierExamplesAndFormsSection';
 import { DossierExplorer } from './components/DossierExplorer';
 import { SupplementationGuide } from './components/SupplementationGuide';
+import { CvInterviewSection } from './components/CvInterviewSection';
 import { PracticeStudio, type StudioTab } from './components/PracticeStudio';
 import type { SavedSampleDossier } from './components/DossierCoachSection';
 import type { QaMessage } from './components/RaQASection';
@@ -166,9 +169,12 @@ export function App() {
   useEffect(() => {
     const sectionIds: NavSectionId[] = [
       'van-ban',
+      'ich-phap-ly',
       'phan-loai',
+      'ho-so-mau',
       'cau-truc',
       'bo-sung',
+      'cv-phong-van',
       'thuc-hanh',
     ];
 
@@ -311,9 +317,13 @@ export function App() {
           onToggleBookmark={handleToggleBookmark}
         />
 
+        <IchLegalSection />
+
         <ClassificationLab
           onSelectDossierTrack={handleSelectDossierFromCategory}
         />
+
+        <DossierExamplesAndFormsSection />
 
         <DossierExplorer
           activeTrackId={activeDossierTrack}
@@ -324,6 +334,8 @@ export function App() {
         />
 
         <SupplementationGuide />
+
+        <CvInterviewSection />
 
         <PracticeStudio
           activeTab={activeStudioTab}
@@ -357,7 +369,7 @@ export function App() {
             </div>
             <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
               Tài liệu học tập và hệ thống hóa kiến thức thực hành đăng ký lưu hành thuốc tại Việt Nam
-              (Luật Dược 44/2024/QH15, NĐ 163/2025/NĐ-CP, TT 12/2025 &amp; TT 32/2026/TT-BYT, TT 29/2025/TT-BYT).
+              (Luật Dược 44/2024/QH15, NĐ 163/2025/NĐ-CP, TT 32/2026/TT-BYT, TT 68/2026/TT-BYT, ICH Q3A/Q3B/Q6A/Q6B/CTD).
               Khi nộp hồ sơ thực tế, luôn đối chiếu biểu mẫu gốc mới nhất trên Cổng Dịch vụ công Bộ Y tế.
             </p>
           </div>

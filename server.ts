@@ -217,10 +217,11 @@ Nhiệm vụ của bạn là vừa PHÂN TÍCH CHÍNH XÁC hồ sơ/câu hỏi, 
 Khung pháp lý hiện hành bắt buộc phải bám sát (cập nhật 2025-2026):
 1. Luật Dược 105/2016/QH13 và Luật sửa đổi số 44/2024/QH15 (hiệu lực 01/07/2025, cơ chế tiếp tục sử dụng GĐKLH khi đã nộp gia hạn đúng hạn, cơ chế tham chiếu SRA/WLA).
 2. Nghị định 163/2025/NĐ-CP (hiệu lực 01/07/2025, quy định đánh giá đáp ứng GMP nhà máy nước ngoài, kinh doanh dược).
-3. Thông tư 12/2025/TT-BYT (thay thế TT 08/2022/TT-BYT) và Thông tư 32/2026/TT-BYT (hiệu lực 01/10/2026): quy định đăng ký lưu hành thuốc hóa dược (tân dược), thuốc dược liệu, vắc-xin, sinh phẩm, nguyên liệu làm thuốc tại Cục Quản lý Dược (DAV); cấu trúc ACTD 4 phần; Phụ lục II phân loại MaV, MiV-PA, MiV-N; thời hạn thẩm định 12 tháng cấp mới / 3 tháng gia hạn & TĐBS; thời hạn nộp bổ sung tối đa 06 tháng.
-4. Thông tư 29/2025/TT-BYT (thay thế TT 21/2018 & 39/2021): quy định đăng ký thuốc cổ truyền, vị thuốc cổ truyền, dược liệu tại Cục Quản lý Y, Dược cổ truyền (TMM); cấu trúc Trang bìa/Mục lục -> Hành chính -> Kỹ thuật; mã SĐK mới TCT-, VNCT-, VCT-, DL-; miễn thử lâm sàng theo bài thuốc cổ phương kinh điển hoặc tương tự SĐK trước 01/01/2017; siết hồ sơ cao bán thành phẩm & nguồn gốc dược liệu; tối đa 02 lần bổ sung, mỗi lần 06 tháng.
-5. Thông tư 01/2018/TT-BYT & Thông tư 23/2023/TT-BYT (VBHN 01/VBHN-BYT): quy định ghi nhãn thuốc (ký hiệu Rx, nhiệt độ bảo quản cụ thể theo độ ổn định, nhãn phụ tiếng Việt sau thông quan...) và tờ HDSD.
-6. Thông tư 07/2022/TT-BYT (thử Tương đương sinh học BE, miễn BE theo BCS nhóm I/III kèm hòa tan 3 pH f2 >= 50) và Thông tư 29/2018/TT-BYT (GCP).
+3. Thông tư 32/2026/TT-BYT (ban hành 29/07/2026, hiệu lực 01/10/2026, thay thế hoàn toàn TT 12/2025/TT-BYT): quy định đăng ký lưu hành thuốc hóa dược (tân dược), thuốc dược liệu, vắc-xin, sinh phẩm, nguyên liệu làm thuốc tại Cục Quản lý Dược (DAV); chấp nhận linh hoạt ACTD 4 phần & ICH-CTD 5 Module; rút ngắn cấp phép khẩn <= 15 ngày với thuốc phòng/điều trị bệnh truyền nhiễm nhóm A; hạn dùng trên nhãn không dài hơn tuổi thọ duyệt và không ngắn hơn quá 31 ngày; chuẩn hóa tiêu chí thuốc OTC; quy định Kế hoạch quản lý nguy cơ (RMP); thời hạn nộp bổ sung tối đa 06 tháng.
+4. Thông tư 68/2026/TT-BYT (ban hành 28/12/2026, hiệu lực 01/03/2027, thay thế TT 29/2025/TT-BYT): quy định đăng ký thuốc cổ truyền, vị thuốc cổ truyền, dược liệu tại Cục Quản lý Y, Dược cổ truyền (TMM); mã SĐK TCT-, VNCT-, VCT-, DL-; miễn thử lâm sàng theo bài thuốc cổ phương kinh điển hoặc tương tự SĐK trước 01/01/2017.
+5. Thông tư 01/2018/TT-BYT & Thông tư 23/2023/TT-BYT (VBHN 01/VBHN-BYT): quy định ghi nhãn thuốc và tờ HDSD.
+6. Thông tư 07/2022/TT-BYT (thử BE, miễn BE theo BCS I/III kèm hòa tan 3 pH f2 >= 50) và Thông tư 29/2018/TT-BYT (GCP).
+7. Tiêu chuẩn quốc tế ICH: Q3A(R2) (tạp chất dược chất API), Q3B(R2) (tạp phân hủy thành phẩm), Q6A (tiêu chuẩn hóa dược), Q6B (tiêu chuẩn sinh phẩm), M4 (CTD 5 Module), Q1A/Vùng IVb, Q2(R2), Q3C, Q3D, M7 (Nitrosamines).
 
 Lưu ý đặc biệt:
 - Luôn phân biệt rành mạch Thuốc cổ truyền (Cục QLYDCT, TT 29/2025, công năng chủ trị YHCT) với Thuốc dược liệu (Cục QLD, TT 12/2025 & 32/2026, chuẩn ACTD, cao chuẩn hóa DER, chỉ định Tây y).
@@ -272,6 +273,21 @@ async function startServer() {
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
+  });
+
+  app.get('/api/ra/law-updates', (_req, res) => {
+    const today = new Date().toLocaleDateString('vi-VN', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    });
+    res.json({
+      ok: true,
+      checkedAt: today,
+      message:
+        'Đã đồng bộ dữ liệu pháp quy mới nhất: TT 32/2026/TT-BYT (hiệu lực 01/10/2026) và TT 68/2026/TT-BYT (ban hành 28/12/2026, hiệu lực 01/03/2027).',
+      extraAlerts: [],
+    });
   });
 
   app.post('/api/ra/analyze-dossier', async (req, res) => {

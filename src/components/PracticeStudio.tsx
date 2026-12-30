@@ -396,7 +396,7 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
             }`}
           >
             <Award className="w-4 h-4 text-teal-700" />
-            Trắc nghiệm (10 câu)
+            Trắc nghiệm ({QUIZ_QUESTIONS.length} câu)
           </button>
         </div>
 
@@ -788,11 +788,11 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
                     {currentTotalScore} / {QUIZ_QUESTIONS.length}
                   </div>
                   <p className="text-sm text-slate-600 mt-2 max-w-md mx-auto">
-                    {currentTotalScore >= 8
-                      ? 'Rất tốt! Bạn đã nắm chắc các nguyên tắc cốt lõi về phân loại hồ sơ, thông tư hiện hành và xử lý bổ sung.'
-                      : currentTotalScore >= 5
-                        ? 'Khá ổn! Hãy xem lại các câu sai bên dưới để tránh những bẫy phân loại và thời hạn phổ biến.'
-                        : 'Bạn mới làm quen với đăng ký thuốc — hãy ôn lại mục Phân loại và Cẩm nang lỗi bổ sung rồi thử lại nhé.'}
+                    {currentTotalScore >= Math.ceil(QUIZ_QUESTIONS.length * 0.8)
+                      ? 'Rất tốt! Bạn đã nắm chắc các nguyên tắc cốt lõi về phân loại hồ sơ, ICH Q3A/Q3B/Q6A/Q6B, TT 32/2026 và xử lý bổ sung.'
+                      : currentTotalScore >= Math.ceil(QUIZ_QUESTIONS.length * 0.5)
+                        ? 'Khá ổn! Hãy xem lại các câu sai bên dưới để tránh những bẫy phân loại, ngưỡng tạp chất và thời hạn phổ biến.'
+                        : 'Bạn mới làm quen với đăng ký thuốc — hãy ôn lại mục Phân loại, ICH & Pháp lý và Cẩm nang lỗi bổ sung rồi thử lại nhé.'}
                   </p>
                   <div className="mt-5 flex justify-center gap-3">
                     <button

@@ -122,7 +122,7 @@ export const HeroOverview: React.FC<HeroOverviewProps> = ({
           <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <p className="text-sm font-medium text-teal-800">
-                Cập nhật khung pháp lý 2025–2026 · Luật Dược 44/2024 · TT 12/2025 &amp; TT 32/2026 · TT 29/2025
+                Cập nhật pháp lý mới nhất 2026 · Luật Dược 44/2024 · TT 32/2026 · TT 68/2026 · ICH Q3A/Q3B/Q6A/Q6B &amp; CTD/ACTD
               </p>
 
               <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900 leading-[1.16] max-w-2xl">
@@ -178,7 +178,7 @@ export const HeroOverview: React.FC<HeroOverviewProps> = ({
               <span>
                 Trắc nghiệm thẩm định:{' '}
                 <strong className="text-slate-900 font-semibold">
-                  {bestQuizScore !== null ? `${bestQuizScore}/10 điểm` : 'Chưa làm bài'}
+                  {bestQuizScore !== null ? `${bestQuizScore}/20 điểm` : 'Chưa làm bài'}
                 </strong>
               </span>
             </div>
@@ -189,7 +189,7 @@ export const HeroOverview: React.FC<HeroOverviewProps> = ({
             <div className="h-full min-h-[260px] lg:min-h-[340px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100 relative">
               {!heroImgFailed ? (
                 <img
-                  src="/src/assets/images/hero_pharma_dossier_1797395824068.jpg"
+                  src="./src/assets/images/hero_pharma_dossier_1797395824068.jpg"
                   alt="Bàn làm việc chuyên viên đăng ký thuốc với tập hồ sơ kỹ thuật ACTD, lọ mẫu kiểm nghiệm và sắc ký đồ phân tích"
                   referrerPolicy="no-referrer"
                   onError={() => setHeroImgFailed(true)}

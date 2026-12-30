@@ -352,4 +352,154 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'Theo Thông tư 01/2018/TT-BYT & 23/2023/TT-BYT (VBHN 01/VBHN-BYT), thuốc kê đơn bắt buộc có ký hiệu "Rx" ở góc trên bên trái tên thuốc cùng dòng "Thuốc kê đơn", và điều kiện bảo quản phải thể hiện nhiệt độ cụ thể phù hợp hồ sơ độ ổn định.',
     legalRef: 'Thông tư 01/2018/TT-BYT & 23/2023/TT-BYT (VBHN 01/VBHN-BYT)',
   },
+  {
+    id: 'q11',
+    scenario: 'Một thuốc hóa dược mới có Liều dùng tối đa mỗi ngày (MDD) là 500 mg/ngày. Trong phiếu kiểm nghiệm Dược chất (API), phát hiện một tạp chất hữu cơ chưa định danh ở mức 0,12%.',
+    question: 'Theo hướng dẫn ICH Q3A(R2), mức tạp 0,12% trong API này đã vượt ngưỡng nào và doanh nghiệp bắt buộc phải làm gì?',
+    options: [
+      'Chưa vượt ngưỡng nào, không cần báo cáo',
+      'Chỉ vượt ngưỡng Báo cáo (0,05%), chưa cần định danh',
+      'Đã vượt ngưỡng Định danh (Identification Threshold = 0,10%), bắt buộc phải xác định cấu trúc hóa học của tạp chất này',
+      'Áp dụng ngưỡng của ICH Q3B chứ không áp dụng ICH Q3A',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Với MDD ≤ 2 g/ngày, ICH Q3A(R2) quy định cho Dược chất (API): Reporting = 0,05%, Identification = 0,10%, Qualification = 0,15%. Mức 0,12% đã vượt ngưỡng định danh 0,10% nên bắt buộc phải xác định cấu trúc.',
+    legalRef: 'ICH Q3A(R2) — Impurities in New Drug Substances',
+  },
+  {
+    id: 'q12',
+    scenario: 'Bạn đang rà soát mục tạp chất trong Tiêu chuẩn thành phẩm (P5.1) và dữ liệu Độ ổn định (P8.3) của một thuốc viên nén hóa dược.',
+    question: 'Hướng dẫn ICH Q3B(R2) điều chỉnh nhóm tạp chất nào trong thành phẩm thuốc?',
+    options: [
+      'Tất cả tạp quy trình tổng hợp của nguyên liệu API và dung môi tồn dư',
+      'Chỉ các sản phẩm phân hủy của dược chất (degradation products) hoặc sản phẩm phản ứng giữa dược chất với tá dược/bao bì',
+      'Chỉ kim loại nặng và tạp nguyên tố',
+      'Chỉ protein tế bào chủ (HCP) của sinh phẩm',
+    ],
+    correctIndex: 1,
+    explanation:
+      'ICH Q3B(R2) chỉ áp dụng cho sản phẩm phân hủy (degradation products) phát sinh trong thành phẩm hoặc do tương tác dược chất – tá dược/bao bì. Tạp quy trình của API đã được kiểm soát riêng theo ICH Q3A(R2).',
+    legalRef: 'ICH Q3B(R2) — Impurities in New Drug Products',
+  },
+  {
+    id: 'q13',
+    scenario: 'Khi xây dựng Tiêu chuẩn cơ sở (TCCS) cho một chế phẩm sinh học (kháng thể đơn dòng tái tổ hợp), phòng QC hỏi nên áp dụng khung hướng dẫn ICH nào.',
+    question: 'Hướng dẫn ICH nào quy định việc xây dựng tiêu chuẩn chất lượng (bao gồm hoạt lực sinh học Bioassay, HCP, DNA tồn dư, aggregates) cho sinh phẩm?',
+    options: [
+      'ICH Q6A',
+      'ICH Q6B',
+      'ICH Q3C',
+      'ICH Q1E',
+    ],
+    correctIndex: 1,
+    explanation:
+      'ICH Q6A dành cho Hóa dược (Chemical Substances), còn ICH Q6B dành riêng cho Sinh phẩm / Công nghệ sinh học (Biotechnological/Biological Products).',
+    legalRef: 'ICH Q6B — Specifications for Biotechnological/Biological Products',
+  },
+  {
+    id: 'q14',
+    scenario: 'Một đối tác Châu Âu gửi cho bạn bộ hồ sơ thuốc nhập khẩu chuẩn ICH-CTD (5 Module) để nộp đăng ký tại Việt Nam theo Thông tư 32/2026/TT-BYT.',
+    question: 'Trong ICH-CTD, bản Tóm tắt tổng thể về Chất lượng (Quality Overall Summary - QOS) và Báo cáo tương đương sinh học (BE) lần lượt nằm ở Module nào?',
+    options: [
+      'QOS nằm ở Module 2 (2.3) và Báo cáo BE nằm ở Module 5 (5.3.1)',
+      'QOS nằm ở Module 1 và Báo cáo BE nằm ở Module 3 (P.9)',
+      'Cả hai đều nằm ở Module 4',
+      'ICH-CTD không có bản QOS',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Đây là khác biệt cốt lõi giữa ICH-CTD và ACTD: ở ICH-CTD, QOS nằm ở Module 2.3 và BE nằm ở Module 5.3.1; còn ở ACTD, QOS gộp vào đầu Phần II và BE đặt tại P.9/Phần IV.',
+    legalRef: 'ICH M4 (CTD) & Thông tư 32/2026/TT-BYT',
+  },
+  {
+    id: 'q15',
+    scenario: 'Theo Thông tư 32/2026/TT-BYT (hiệu lực từ 01/10/2026), một thuốc đã được phê duyệt tuổi thọ trong hồ sơ đăng ký là 36 tháng.',
+    question: 'Hạn dùng in trên nhãn thuốc lưu hành phải tuân thủ quy định nào sau đây?',
+    options: [
+      'Có thể in tùy ý ngắn hơn 6 tháng cho an toàn',
+      'Không được dài hơn tuổi thọ đã phê duyệt và KHÔNG được ngắn hơn quá 31 ngày so với tuổi thọ đã duyệt',
+      'Có thể in dài hơn 3 tháng nếu bảo quản kho lạnh',
+      'Không cần in hạn dùng nếu đã có số lô',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Thông tư 32/2026/TT-BYT quy định rõ: hạn dùng của thuốc, nguyên liệu làm thuốc in trên nhãn không được dài hơn tuổi thọ đã được phê duyệt trong hồ sơ đăng ký và không được ngắn hơn quá 31 ngày so với tuổi thọ đã duyệt.',
+    legalRef: 'Thông tư 32/2026/TT-BYT (hiệu lực 01/10/2026)',
+  },
+  {
+    id: 'q16',
+    scenario: 'Bộ Y tế vừa công bố dịch bệnh truyền nhiễm thuộc nhóm A và doanh nghiệp nộp hồ sơ cấp GĐKLH cho một thuốc mới có chỉ định phòng, điều trị bệnh này.',
+    question: 'Theo Thông tư 32/2026/TT-BYT, thời gian giải quyết hồ sơ cấp GĐKLH trong tình huống cấp bách này được rút ngắn tối đa bao lâu?',
+    options: [
+      'Không quá 12 tháng',
+      'Không quá 03 tháng',
+      'Không quá 15 ngày kể từ ngày tiếp nhận hồ sơ hợp lệ',
+      'Không quá 90 ngày',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Một điểm cải cách nổi bật của Thông tư 32/2026/TT-BYT là rút ngắn thời gian giải quyết hồ sơ cấp GĐKLH đối với thuốc mới phòng, điều trị bệnh truyền nhiễm nhóm A đã công bố dịch xuống không quá 15 ngày.',
+    legalRef: 'Thông tư 32/2026/TT-BYT',
+  },
+  {
+    id: 'q17',
+    scenario: 'Ngày 28/12/2026, Bộ Y tế ban hành Thông tư 68/2026/TT-BYT (hiệu lực từ 01/03/2027).',
+    question: 'Thông tư 68/2026/TT-BYT điều chỉnh nhóm sản phẩm nào và thay thế Thông tư nào trước đó?',
+    options: [
+      'Điều chỉnh thuốc hóa dược, thay thế TT 32/2026/TT-BYT',
+      'Điều chỉnh thuốc cổ truyền, vị thuốc cổ truyền và dược liệu — thay thế TT 29/2025/TT-BYT',
+      'Điều chỉnh ghi nhãn thuốc, thay thế TT 01/2018/TT-BYT',
+      'Điều chỉnh thử tương đương sinh học, thay thế TT 07/2022/TT-BYT',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Thông tư 68/2026/TT-BYT ban hành ngày 28/12/2026, có hiệu lực từ 01/03/2027 quy định chi tiết việc đăng ký lưu hành thuốc cổ truyền và dược liệu, thay thế cho Thông tư 29/2025/TT-BYT.',
+    legalRef: 'Thông tư 68/2026/TT-BYT',
+  },
+  {
+    id: 'q18',
+    scenario: 'Bạn đang rà soát bộ hồ sơ Thuốc nhỏ mắt vô khuẩn đóng lọ nhựa bán thấm LDPE đa liều (tương tự bộ Hylafore 0,1%).',
+    question: 'Ngoài độ ổn định đóng kín ở 30°C/75% RH, 02 dữ liệu đặc thù nào cực kỳ dễ bị thiếu ở Phần P8 cho dạng thuốc nhỏ mắt lọ nhựa đa liều?',
+    options: [
+      'Thử độ rã và độ mài mòn',
+      'Độ ổn định ở độ ẩm thấp (đánh giá mất nước qua vách nhựa bán thấm) & Độ ổn định sau khi mở nắp (In-use stability 28–30 ngày)',
+      'Hồ sơ hòa tan 3 môi trường pH (1.2; 4.5; 6.8)',
+      'Báo cáo thử BE in vivo lúc đói và lúc no',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Thuốc nhỏ mắt đóng lọ nhựa bán thấm (LDPE) có nguy cơ bay hơi mất nước (làm cô đặc hoạt chất) nên cần đánh giá mất nước ở điều kiện độ ẩm thấp; đồng thời lọ đa liều bắt buộc có In-use stability chứng minh thuốc vẫn vô khuẩn và đạt chất lượng trong 28–30 ngày sau mở nắp.',
+    legalRef: 'Hướng dẫn ASEAN về Độ ổn định & ICH Q1A(R2) — Phần II.P8',
+  },
+  {
+    id: 'q19',
+    scenario: 'Khi xây dựng hồ sơ Phần P5 cho Thuốc tiêm dung dịch vô khuẩn Acetylcystein 100mg/ml (tương tự bộ ACENAC), ngoài thẩm định PP định lượng HPLC (P5.3), chuyên gia sẽ kiểm tra báo cáo thẩm định nào sau đây?',
+    question: 'Tài liệu bắt buộc nào chứng minh bản thân dung dịch thuốc tiêm không gây ức chế vi sinh vật làm sai lệch kết quả thử vô khuẩn?',
+    options: [
+      'Báo cáo thẩm định phương pháp thử vô khuẩn (Method Suitability Test — ví dụ BC PP Thu vo khuan)',
+      'Giấy chứng nhận GACP-WHO',
+      'Báo cáo độ hòa tan f2',
+      'Bảng phân tích sắc ký lớp mỏng TLC',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Đối với thuốc tiêm và thuốc nhỏ mắt vô khuẩn, bắt buộc phải có Báo cáo thẩm định phương pháp thử vô khuẩn (Method Suitability Test) và thẩm định phương pháp thử Nội độc tố vi khuẩn (BET) để đảm bảo không cho kết quả âm tính giả.',
+    legalRef: 'DĐVN V / USP <71> & Phần II.P5 ACTD',
+  },
+  {
+    id: 'q20',
+    scenario: 'Một công ty dược trong nước muốn đăng ký thuốc dung dịch uống sử dụng song song 02 nguồn nguyên liệu dược chất API từ Ấn Độ (tương tự bộ Aboxal có 2 nguồn AMI & Shilpa).',
+    question: 'Hồ sơ đăng ký cấp mới bắt buộc phải chuẩn bị như thế nào đối với Phần S và Giấy tờ pháp lý?',
+    options: [
+      'Chỉ cần nộp Phần S của 1 nguồn chính, nguồn còn lại nộp mỗi Phiếu kiểm nghiệm CoA',
+      'Nộp đủ 02 bộ Phần S (S1–S7) riêng biệt, kèm GMP/giấy tờ pháp lý của cả 02 nhà sản xuất API và dữ liệu chứng minh tương đương chất lượng',
+      'Không được phép đăng ký 2 nguồn API trong cùng một hồ sơ',
+      'Chỉ cần nộp CPP của nước xuất khẩu API',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Khi đăng ký đồng thời 2 nguồn API ngay từ hồ sơ cấp mới (giống hồ sơ thực tế Aboxal), phải nộp trọn bộ S1–S7 và GMP cho cả 2 nhà sản xuất API, kèm thuyết minh/dữ liệu chứng minh chất lượng thành phẩm đồng nhất giữa 2 nguồn.',
+    legalRef: 'Thông tư 32/2026/TT-BYT — Phần II.S ACTD',
+  },
 ];

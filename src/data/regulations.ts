@@ -18,11 +18,44 @@ export interface RegulationDoc {
   scopeLabel: string;
   status: RegulationStatus;
   statusLabel: string;
+  isNew2026?: boolean;
   replaces?: string;
   summary: string;
   applicableTo: string[];
   keyTakeaways: string[];
   beginnerTip: string;
+}
+
+export interface LawUpdateAlert {
+  id: string;
+  code: string;
+  title: string;
+  issuedDate: string;
+  effectiveDate: string;
+  urgency: 'moi-ban-hanh' | 'sap-hieu-luc' | 'dang-ap-dung';
+  urgencyLabel: string;
+  impactSummary: string;
+  actionRequired: string;
+  comparisonId?: string;
+}
+
+export interface LawComparisonRow {
+  criterion: string;
+  oldRule: string;
+  newRule: string;
+  raImpact: string;
+  changeLevel: 'lon' | 'trung-binh' | 'moi-bo-sung';
+}
+
+export interface LawComparisonSet {
+  id: string;
+  label: string;
+  oldTitle: string;
+  newTitle: string;
+  effectiveDate: string;
+  overview: string;
+  transitionRule: string;
+  rows: LawComparisonRow[];
 }
 
 export const REGULATION_SCOPE_FILTERS: { id: 'all' | RegulationScope; label: string }[] = [
@@ -34,7 +67,282 @@ export const REGULATION_SCOPE_FILTERS: { id: 'all' | RegulationScope; label: str
   { id: 'cong-van', label: 'Công văn thực thi' },
 ];
 
+export const LAW_ALERTS: LawUpdateAlert[] = [
+  {
+    id: 'alert-tt-68-2026',
+    code: '68/2026/TT-BYT',
+    title: 'Thông tư mới về đăng ký lưu hành thuốc cổ truyền, vị thuốc cổ truyền và dược liệu',
+    issuedDate: '28/12/2026',
+    effectiveDate: '01/03/2027',
+    urgency: 'moi-ban-hanh',
+    urgencyLabel: 'Mới ban hành (28/12/2026)',
+    impactSummary:
+      'Thay thế Thông tư 29/2025/TT-BYT; chuẩn hóa lại quy định CPP, tiêu chuẩn chất lượng dược liệu/cao chiết và quy trình thẩm định tại Cục QLYDCT.',
+    actionRequired:
+      'Rà soát toàn bộ hồ sơ thuốc cổ truyền dự kiến nộp sau 01/03/2027 để chuyển sang bộ biểu mẫu Phụ lục TT 68/2026/TT-BYT.',
+    comparisonId: 'tt68-vs-tt29',
+  },
+  {
+    id: 'alert-tt-32-2026',
+    code: '32/2026/TT-BYT',
+    title: 'Thông tư mới nhất về đăng ký lưu hành thuốc hóa dược, vắc-xin, sinh phẩm, thuốc dược liệu',
+    issuedDate: '29/07/2026',
+    effectiveDate: '01/10/2026',
+    urgency: 'dang-ap-dung',
+    urgencyLabel: 'Đang áp dụng từ 01/10/2026',
+    impactSummary:
+      'Thay thế TT 12/2025/TT-BYT: bổ sung quy trình cấp phép khẩn ≤15 ngày (bệnh truyền nhiễm nhóm A), chuẩn hóa tiêu chí thuốc OTC, siết quy định hạn dùng trên nhãn (không ngắn hơn quá 31 ngày so với tuổi thọ duyệt), chấp nhận song song ACTD & ICH-CTD.',
+    actionRequired:
+      'Mọi hồ sơ nộp Cục QLD từ 01/10/2026 bắt buộc dùng biểu mẫu TT 32/2026; hồ sơ nộp trước đó được áp dụng điều khoản chuyển tiếp nếu có lợi hơn.',
+    comparisonId: 'tt32-vs-tt12',
+  },
+  {
+    id: 'alert-nd-163-2025',
+    code: '163/2025/NĐ-CP',
+    title: 'Nghị định hướng dẫn thi hành Luật Dược sửa đổi (thay NĐ 54/2017 & 155/2018)',
+    issuedDate: '29/06/2025',
+    effectiveDate: '01/07/2025',
+    urgency: 'dang-ap-dung',
+    urgencyLabel: 'Đang có hiệu lực',
+    impactSummary:
+      'Chuẩn hóa thủ tục đánh giá đáp ứng GMP nhà máy nước ngoài (hồ sơ/thừa nhận EU-PIC/S-FDA-EMA/kiểm tra thực tế) và đăng ký nguyên liệu tá dược, vỏ nang.',
+    actionRequired:
+      'Kiểm tra trạng thái đánh giá GMP của nhà máy nước ngoài trước khi nộp hồ sơ thuốc nhập khẩu.',
+    comparisonId: 'nd163-vs-nd54',
+  },
+  {
+    id: 'alert-luat-44-2024',
+    code: '44/2024/QH15',
+    title: 'Luật sửa đổi, bổ sung một số điều của Luật Dược 2016',
+    issuedDate: '21/11/2024',
+    effectiveDate: '01/07/2025',
+    urgency: 'dang-ap-dung',
+    urgencyLabel: 'Luật nền tảng',
+    impactSummary:
+      'Cho phép tiếp tục sử dụng GĐKLH đã hết hạn khi đã nộp hồ sơ gia hạn đúng quy định; mở rộng cơ chế thừa nhận/tham chiếu SRA & WLA.',
+    actionRequired:
+      'Áp dụng quy trình gia hạn sớm (trong 12 tháng trước khi hết hạn) và khai thác cơ chế tham chiếu cho thuốc nhập khẩu từ nước SRA.',
+    comparisonId: 'luat44-vs-luat105',
+  },
+];
+
+export const LAW_COMPARISONS: LawComparisonSet[] = [
+  {
+    id: 'tt32-vs-tt12',
+    label: 'TT 32/2026 vs TT 12/2025 & 08/2022',
+    oldTitle: 'TT 12/2025/TT-BYT (và TT 08/2022/TT-BYT trước đó)',
+    newTitle: 'TT 32/2026/TT-BYT (Hiệu lực 01/10/2026)',
+    effectiveDate: '01/10/2026',
+    overview:
+      'Thông tư 32/2026/TT-BYT thay thế hoàn toàn TT 12/2025/TT-BYT, tinh gọn thủ tục hành chính nhưng siết chặt đồng bộ dữ liệu điện tử, tiêu chí OTC, hạn dùng trên nhãn và cơ chế cấp phép khẩn cấp.',
+    transitionRule:
+      'Hồ sơ đã nộp trước ngày 01/10/2026 tiếp tục giải quyết theo quy định tại thời điểm nộp, HOẶC được áp dụng quy định của TT 32/2026/TT-BYT nếu theo hướng thuận lợi và đơn giản hóa thủ tục hơn cho cơ sở đăng ký.',
+    rows: [
+      {
+        criterion: 'Thủ tục cấp phép khẩn cấp (Bệnh truyền nhiễm nhóm A)',
+        oldRule: 'Chưa có mốc thời gian rút gọn đặc biệt 15 ngày cho thuốc mới phòng/chống dịch nhóm A trong quy trình thường quy.',
+        newRule: 'Rút ngắn thời gian giải quyết hồ sơ cấp GĐKLH thuốc mới phòng, điều trị bệnh truyền nhiễm nhóm A đã công bố dịch xuống không quá 15 ngày kể từ ngày tiếp nhận hợp lệ.',
+        raImpact: 'Cho phép doanh nghiệp chuẩn bị hồ sơ tham chiếu quốc tế để đưa thuốc/vắc-xin chống dịch vào Việt Nam siêu tốc.',
+        changeLevel: 'moi-bo-sung',
+      },
+      {
+        criterion: 'Cấu trúc hồ sơ kỹ thuật (ACTD & ICH-CTD)',
+        oldRule: 'TT 08/2022 chủ yếu bắt buộc chuyển đổi sang ACTD; TT 12/2025 bắt đầu mở rộng nhưng vẫn nhiều điểm chuyển đổi thủ công.',
+        newRule: 'Chuẩn hóa chấp nhận linh hoạt cả ACTD (4 phần) và ICH-CTD (5 Module), đặc biệt thuận lợi cho thuốc nhập khẩu từ Mỹ/EU/Nhật Bản, đồng bộ nộp điện tử & chữ ký số.',
+        raImpact: 'Giảm đáng kể công sức re-format từ ICH-CTD sang ACTD cho hồ sơ thuốc nhập khẩu; tuy nhiên RA vẫn phải biết mapping Module 3 ↔ Phần II.',
+        changeLevel: 'lon',
+      },
+      {
+        criterion: 'Quy định hạn dùng in trên nhãn so với tuổi thọ duyệt',
+        oldRule: 'Nhiều doanh nghiệp in hạn dùng ngắn hơn tuổi thọ duyệt mà thiếu quy chuẩn giới hạn chênh lệch cụ thể.',
+        newRule: 'Hạn dùng in trên nhãn không được dài hơn tuổi thọ đã phê duyệt trong hồ sơ đăng ký, đồng thời KHÔNG được ngắn hơn quá 31 ngày so với tuổi thọ đã duyệt.',
+        raImpact: 'RA phải kiểm tra kỹ hạn dùng thực tế trên artwork nhãn và bảng tổng hợp độ ổn định (P8) trước khi nộp và trước khi in bao bì thương mại.',
+        changeLevel: 'lon',
+      },
+      {
+        criterion: 'Phân loại thuốc không kê đơn (OTC)',
+        oldRule: 'Áp dụng danh mục và tiêu chí phân loại OTC cũ, chưa gắn chặt cơ chế đánh giá rủi ro tự sử dụng theo Luật Dược sửa đổi.',
+        newRule: 'Chuẩn hóa chặt nguyên tắc, tiêu chí và phương pháp phân loại thuốc không kê đơn (OTC) gắn với kiểm soát rủi ro khi người bệnh tự mua dùng.',
+        raImpact: 'Khi soạn Đơn đăng ký & Nhãn (Rx hay không Rx), bắt buộc đối chiếu tiêu chí OTC mới trong TT 32/2026.',
+        changeLevel: 'trung-binh',
+      },
+      {
+        criterion: 'Giấy tờ pháp lý cơ sở đăng ký nước ngoài & ngoại lệ',
+        oldRule: 'Nhiều trường hợp nước sở tại không cấp giấy phép kinh doanh dược đúng tên gọi Việt Nam dẫn đến bị yêu cầu bổ sung kéo dài.',
+        newRule: 'Làm rõ các giấy tờ pháp lý thay thế tương đương khi nước sở tại không cấp loại giấy phép theo đúng tên gọi thông thường tại Việt Nam; đẩy mạnh xác thực điện tử & chữ ký số.',
+        raImpact: 'Tháo gỡ điểm nghẽn Phần I Hành chính cho hồ sơ thuốc nhập khẩu từ EU/Mỹ/Hàn Quốc.',
+        changeLevel: 'trung-binh',
+      },
+      {
+        criterion: 'Kế hoạch quản lý nguy cơ (RMP) & Miễn dữ liệu an toàn/hiệu quả',
+        oldRule: 'Yêu cầu RMP và tiêu chí miễn nộp một số tài liệu an toàn/hiệu quả còn phân tán giữa các phụ lục.',
+        newRule: 'Quy định rõ mẫu Kế hoạch quản lý nguy cơ (RMP) cho thuốc hóa dược mới, vắc-xin, sinh phẩm (trừ probiotics) và cập nhật rõ trường hợp miễn nộp tài liệu an toàn, hiệu quả đặc thù.',
+        raImpact: 'Bắt buộc rà soát Phụ lục RMP khi làm hồ sơ thuốc mới / sinh phẩm tại Cục QLD.',
+        changeLevel: 'lon',
+      },
+    ],
+  },
+  {
+    id: 'tt68-vs-tt29',
+    label: 'TT 68/2026 vs TT 29/2025 & 21/2018',
+    oldTitle: 'TT 29/2025/TT-BYT (và TT 21/2018, 39/2021 cũ)',
+    newTitle: 'TT 68/2026/TT-BYT (Ban hành 28/12/2026 · Hiệu lực 01/03/2027)',
+    effectiveDate: '01/03/2027',
+    overview:
+      'Thông tư 68/2026/TT-BYT vừa ban hành cuối tháng 12/2026 để thay thế TT 29/2025/TT-BYT, hoàn thiện khung pháp lý chuyên biệt cho thuốc cổ truyền, vị thuốc cổ truyền và dược liệu tại Cục Quản lý Y, Dược cổ truyền.',
+    transitionRule:
+      'Hiệu lực thi hành từ 01/03/2027. Trong giai đoạn từ 28/12/2026 đến 28/02/2027 vẫn áp dụng TT 29/2025/TT-BYT và chuẩn bị chuyển đổi biểu mẫu sang TT 68/2026/TT-BYT.',
+    rows: [
+      {
+        criterion: 'Hiệu lực & phạm vi điều chỉnh',
+        oldRule: 'TT 29/2025/TT-BYT (hiệu lực từ 01/07/2025) thay thế TT 21/2018 & 39/2021.',
+        newRule: 'TT 68/2026/TT-BYT thay thế TT 29/2025/TT-BYT từ 01/03/2027, tách biệt hoàn toàn mảng y dược cổ truyền với TT 32/2026/TT-BYT.',
+        raImpact: 'Cập nhật căn cứ pháp lý trong công văn giải trình và biểu mẫu nộp tại Cục QLYDCT từ quý I/2027.',
+        changeLevel: 'lon',
+      },
+      {
+        criterion: 'Yêu cầu CPP & hồ sơ thuốc cổ truyền nhập khẩu (VNCT)',
+        oldRule: 'TT 29/2025 quy định khung chung về CPP và hợp pháp hóa lãnh sự.',
+        newRule: 'Quy định chi tiết, rõ ràng hơn về yêu cầu CPP, thành phần hồ sơ hành chính và quy trình thẩm định riêng cho thuốc cổ truyền nhập khẩu.',
+        raImpact: 'Giảm rủi ro sai lệch giấy tờ pháp lý khi đăng ký thuốc cổ truyền từ Trung Quốc, Hàn Quốc, Đài Loan, Ấn Độ.',
+        changeLevel: 'trung-binh',
+      },
+      {
+        criterion: 'Tiêu chuẩn chất lượng dược liệu & cao bán thành phẩm',
+        oldRule: 'Bắt đầu siết nguồn gốc dược liệu và cao bán thành phẩm từ TT 39/2021 và TT 29/2025.',
+        newRule: 'Chuẩn hóa sâu hơn yêu cầu tiêu chuẩn chất lượng dược liệu đầu vào, tỷ lệ chiết, định tính sắc ký (TLC/HPLC) và giới hạn kim loại nặng, aflatoxin.',
+        raImpact: 'Nhà máy phải phối hợp chặt với nhà cung cấp cao chiết và kiểm nghiệm đầy đủ chỉ tiêu theo DĐVN V/TCCS.',
+        changeLevel: 'lon',
+      },
+      {
+        criterion: 'Miễn thử lâm sàng & Ghi công năng chủ trị',
+        oldRule: 'Miễn thử lâm sàng cho bài thuốc cổ phương kinh điển hoặc tương tự SĐK trước 01/01/2017.',
+        newRule: 'Tiếp tục duy trì nguyên tắc chặt chẽ: công năng chủ trị phải đúng lý luận YHCT theo y văn; tuyệt đối không tự ý ghi chỉ định Tây y nếu không thử lâm sàng.',
+        raImpact: 'Giữ nguyên nguyên tắc "bất di bất dịch" khi viết Nhãn và Tờ HDSD thuốc cổ truyền.',
+        changeLevel: 'trung-binh',
+      },
+    ],
+  },
+  {
+    id: 'luat44-vs-luat105',
+    label: 'Luật 44/2024 vs Luật Dược 2016',
+    oldTitle: 'Luật Dược 105/2016/QH13',
+    newTitle: 'Luật sửa đổi số 44/2024/QH15 (Hiệu lực 01/07/2025)',
+    effectiveDate: '01/07/2025',
+    overview:
+      'Cuộc cải cách lớn nhất của ngành dược Việt Nam trong gần 10 năm, giải quyết tận gốc tình trạng ách tắc gia hạn SĐK và mở rộng hội nhập với các cơ quan quản lý dược hàng đầu thế giới.',
+    transitionRule:
+      'Có hiệu lực từ 01/07/2025; là căn cứ gốc để ban hành NĐ 163/2025/NĐ-CP, TT 12/2025, TT 29/2025, TT 32/2026 và TT 68/2026.',
+    rows: [
+      {
+        criterion: 'Duy trì hiệu lực GĐKLH khi đang chờ gia hạn',
+        oldRule: 'Hết ngày hiệu lực mà Bộ Y tế chưa kịp cấp quyết định gia hạn thì thuốc buộc phải dừng lưu hành/nhập khẩu (gây đứt gãy nguồn cung).',
+        newRule: 'Cơ sở đã nộp hồ sơ gia hạn đúng quy định nhưng chưa có kết quả được TIẾP TỤC SỬ DỤNG GĐKLH cho đến khi có thông báo gia hạn hoặc không gia hạn.',
+        raImpact: 'Thay đổi cuộc chơi cho phòng RA! Miễn nộp đúng hạn trước khi SĐK hết hiệu lực, doanh nghiệp không bị gián đoạn kinh doanh.',
+        changeLevel: 'lon',
+      },
+      {
+        criterion: 'Cơ chế tham chiếu & thừa nhận (SRA / WLA)',
+        oldRule: 'Thẩm định lại gần như toàn bộ dữ liệu kỹ thuật và lâm sàng dù thuốc đã được FDA/EMA phê duyệt.',
+        newRule: 'Mở rộng mạnh cơ chế thừa nhận, tham chiếu kết quả thẩm định của cơ quan quản lý dược chặt chẽ (SRA / WHO-Listed Authorities) cho thuốc mới, thuốc hiếm, vắc-xin.',
+        raImpact: 'Rút ngắn thời gian tiếp cận thị trường cho thuốc phát minh và thuốc nhập khẩu chất lượng cao.',
+        changeLevel: 'lon',
+      },
+      {
+        criterion: 'Thủ tục gia hạn GĐKLH',
+        oldRule: 'Phải nộp lại nhiều giấy tờ hành chính và báo cáo lặp lại qua hội đồng thẩm định.',
+        newRule: 'Đơn giản hóa thủ tục gia hạn, bỏ yêu cầu nộp lại các tài liệu đã có trên hệ thống dữ liệu quốc gia; không phải qua Hội đồng tư vấn với trường hợp không có vấn đề an toàn.',
+        raImpact: 'Hồ sơ gia hạn gọn nhẹ hơn nhiều, giảm tải công việc hành chính cho chuyên viên RA.',
+        changeLevel: 'trung-binh',
+      },
+    ],
+  },
+  {
+    id: 'nd163-vs-nd54',
+    label: 'NĐ 163/2025 vs NĐ 54/2017',
+    oldTitle: 'NĐ 54/2017/NĐ-CP & NĐ 155/2018/NĐ-CP',
+    newTitle: 'Nghị định 163/2025/NĐ-CP (Hiệu lực 01/07/2025)',
+    effectiveDate: '01/07/2025',
+    overview:
+      'Nghị định hợp nhất và thay thế NĐ 54/2017, NĐ 88/2023 và phần dược của NĐ 155/2018, hướng dẫn chi tiết đánh giá GMP cơ sở sản xuất nước ngoài, kinh doanh dược và xuất nhập khẩu.',
+    transitionRule:
+      'Có hiệu lực từ 01/07/2025. Các kết quả đánh giá đáp ứng GMP nước ngoài còn hiệu lực tiếp tục được sử dụng đến hết thời hạn.',
+    rows: [
+      {
+        criterion: 'Đánh giá đáp ứng GMP cơ sở sản xuất nước ngoài',
+        oldRule: 'Quy định rải rác giữa NĐ 54/2017 và NĐ 155/2018, thời gian xử lý hồ sơ đánh giá GMP kéo dài.',
+        newRule: 'Quy định tập trung, minh bạch 3 hình thức: thừa nhận kết quả thanh tra (EU, PIC/S, FDA, EMA, PMDA, TGA...), thẩm định hồ sơ GMP, hoặc kiểm tra thực tế tại nhà máy.',
+        raImpact: 'RA thuốc nhập khẩu phải kiểm tra danh sách cơ sở sản xuất nước ngoài đã được công bố đạt GMP trên web Cục QLD trước khi nộp SĐK.',
+        changeLevel: 'lon',
+      },
+      {
+        criterion: 'Đăng ký lưu hành tá dược, vỏ nang & dược liệu',
+        oldRule: 'Một số quy định về hồ sơ tá dược, vỏ nang và nguyên liệu chưa đồng bộ.',
+        newRule: 'Chương V quy định rõ đăng ký lưu hành dược liệu, tá dược, vỏ nang và chuẩn hóa quy trình pháp lý chuỗi cung ứng nguyên liệu.',
+        raImpact: 'Liên quan trực tiếp đến mục "Giấy tờ pháp lý tá dược / công bố tá dược" trong hồ sơ Phần I & P4.',
+        changeLevel: 'trung-binh',
+      },
+    ],
+  },
+];
+
 export const REGULATIONS: RegulationDoc[] = [
+  {
+    id: 'tt-68-2026',
+    code: '68/2026/TT-BYT',
+    title: 'Thông tư quy định chi tiết việc đăng ký lưu hành thuốc cổ truyền, vị thuốc cổ truyền và dược liệu',
+    issuer: 'Bộ Y tế',
+    issuedDate: '28/12/2026',
+    effectiveDate: '01/03/2027',
+    scope: 'co-truyen',
+    scopeLabel: 'Mới nhất · Thuốc cổ truyền',
+    status: 'sap-ap-dung',
+    statusLabel: 'Mới ban hành (Hiệu lực 01/03/2027)',
+    isNew2026: true,
+    replaces: 'Thay thế Thông tư 29/2025/TT-BYT kể từ ngày 01/03/2027',
+    summary:
+      'Văn bản mới nhất vừa được Bộ Y tế ban hành ngày 28/12/2026 dành riêng cho mảng Y, Dược cổ truyền, chuẩn hóa thành phần hồ sơ, tiêu chuẩn chất lượng dược liệu, yêu cầu CPP và quy trình thẩm định tại Cục Quản lý Y, Dược cổ truyền.',
+    applicableTo: [
+      'Thuốc cổ truyền sản xuất trong nước (TCT) và nhập khẩu (VNCT)',
+      'Vị thuốc cổ truyền (VCT) và Dược liệu lưu hành độc lập (DL)',
+    ],
+    keyTakeaways: [
+      'Thay thế Thông tư 29/2025/TT-BYT kể từ 01/03/2027, đồng bộ với Luật Dược 44/2024/QH15 và NĐ 163/2025/NĐ-CP.',
+      'Quy định rõ hơn về thành phần hồ sơ, tiêu chuẩn chất lượng dược liệu, cao bán thành phẩm và yêu cầu Giấy chứng nhận sản phẩm dược phẩm (CPP) đối với thuốc cổ truyền nhập khẩu.',
+      'Chuẩn hóa quy trình thẩm định, phân loại thay đổi bổ sung và lộ trình chuyển đổi biểu mẫu tại Cục Quản lý Y, Dược cổ truyền.',
+    ],
+    beginnerTip:
+      'Nếu bạn nộp hồ sơ thuốc cổ truyền trước 01/03/2027 thì vẫn dùng biểu mẫu TT 29/2025/TT-BYT; nộp từ 01/03/2027 trở đi bắt buộc chuyển sang bộ biểu mẫu của TT 68/2026/TT-BYT!',
+  },
+  {
+    id: 'tt-32-2026',
+    code: '32/2026/TT-BYT',
+    title: 'Thông tư quy định chi tiết việc đăng ký lưu hành thuốc hóa dược, vắc-xin, sinh phẩm, thuốc dược liệu và nguyên liệu làm thuốc',
+    issuer: 'Bộ Y tế',
+    issuedDate: '29/07/2026',
+    effectiveDate: '01/10/2026',
+    scope: 'tan-duoc',
+    scopeLabel: 'Cập nhật mới nhất 2026',
+    status: 'hieu-luc',
+    statusLabel: 'Đang có hiệu lực (từ 01/10/2026)',
+    isNew2026: true,
+    replaces: 'Thay thế hoàn toàn Thông tư 12/2025/TT-BYT (trước đó là 08/2022/TT-BYT)',
+    summary:
+      'Khung pháp lý trọng tâm mới nhất của Cục Quản lý Dược (DAV): chuẩn hóa đồng thời ACTD & ICH-CTD, rút gọn cấp phép khẩn ≤15 ngày cho bệnh truyền nhiễm nhóm A, chuẩn hóa tiêu chí thuốc OTC, siết hạn dùng trên nhãn (không ngắn quá 31 ngày so với tuổi thọ duyệt) và mở rộng xác thực điện tử.',
+    applicableTo: [
+      'Thuốc hóa dược (thuốc mới, generic), thuốc dược liệu, vắc-xin, sinh phẩm và nguyên liệu làm thuốc',
+      'Mọi hồ sơ cấp mới, gia hạn, thay đổi bổ sung nộp từ ngày 01/10/2026 tại Cục Quản lý Dược (không điều chỉnh thuốc cổ truyền)',
+    ],
+    keyTakeaways: [
+      'Cấp phép khẩn cấp ≤ 15 ngày đối với thuốc mới có chỉ định phòng, điều trị bệnh truyền nhiễm nhóm A đã công bố dịch.',
+      'Hạn dùng in trên nhãn không được dài hơn tuổi thọ đã phê duyệt và không được ngắn hơn quá 31 ngày so với tuổi thọ đã duyệt.',
+      'Chuẩn hóa nguyên tắc, tiêu chí và phương pháp phân loại thuốc không kê đơn (OTC) gắn với quản lý rủi ro.',
+      'Chấp nhận linh hoạt cả ACTD (4 phần) và ICH-CTD (5 Module), đẩy mạnh chữ ký số, làm rõ giấy tờ thay thế tương đương cho cơ sở đăng ký nước ngoài.',
+      'Quy định Kế hoạch quản lý nguy cơ (RMP) cho thuốc hóa dược mới, vắc-xin, sinh phẩm (trừ probiotics) và điều khoản chuyển tiếp có lợi cho hồ sơ nộp trước 01/10/2026.',
+    ],
+    beginnerTip:
+      'Đây là câu hỏi phỏng vấn RA "hot" nhất cuối năm 2026! Hãy thuộc nằm lòng 5 điểm mới của TT 32/2026/TT-BYT so với TT 12/2025/TT-BYT ở tab "So sánh Luật Mới vs Luật Cũ".',
+  },
   {
     id: 'luat-duoc-2024',
     code: '44/2024/QH15',
@@ -56,7 +364,7 @@ export const REGULATIONS: RegulationDoc[] = [
     keyTakeaways: [
       'Cơ chế tiếp tục sử dụng GĐKLH đã hết hiệu lực nếu cơ sở đã nộp hồ sơ gia hạn đúng hạn mà chưa có kết quả — giúp tránh đứt gãy nguồn cung thuốc.',
       'Rút ngắn thủ tục gia hạn: miễn yêu cầu nộp lại nhiều tài liệu hành chính đã có dữ liệu trên hệ thống quốc gia.',
-      'Mở rộng cơ chế thừa nhận, tham chiếu kết quả thẩm định từ cơ quan quản lý dược chặt chẽ (SRA) cho thuốc mới, thuốc hiếm, vắc-xin.',
+      'Mở rộng cơ chế thừa nhận, tham chiếu kết quả thẩm định từ cơ quan quản lý dược chặt chẽ (SRA/WLA) cho thuốc mới, thuốc hiếm, vắc-xin.',
       'Phân định rõ trách nhiệm giữa cơ sở đăng ký và cơ sở sản xuất về cập nhật thông tin an toàn, dược cảnh giác.',
     ],
     beginnerTip:
@@ -73,16 +381,16 @@ export const REGULATIONS: RegulationDoc[] = [
     scopeLabel: 'Nghị định hướng dẫn',
     status: 'hieu-luc',
     statusLabel: 'Đang có hiệu lực',
-    replaces: 'Thay thế NĐ 54/2017/NĐ-CP và NĐ 155/2018/NĐ-CP',
+    replaces: 'Thay thế NĐ 54/2017/NĐ-CP, NĐ 88/2023/NĐ-CP và một phần NĐ 155/2018/NĐ-CP',
     summary:
-      'Quy định chi tiết điều kiện kinh doanh dược, đánh giá đáp ứng thực hành tốt sản xuất (GMP) đối với cơ sở sản xuất nước ngoài khi đăng ký thuốc vào Việt Nam, quản lý giá thuốc và xuất nhập khẩu nguyên liệu/thuốc.',
+      'Quy định chi tiết điều kiện kinh doanh dược, đánh giá đáp ứng thực hành tốt sản xuất (GMP) đối với cơ sở sản xuất nước ngoài khi đăng ký thuốc vào Việt Nam, quản lý giá thuốc, xuất nhập khẩu và đăng ký tá dược, vỏ nang, dược liệu.',
     applicableTo: [
       'Cơ sở sản xuất thuốc trong nước và nước ngoài',
       'Cơ sở đăng ký lưu hành thuốc, doanh nghiệp xuất nhập khẩu dược phẩm',
     ],
     keyTakeaways: [
-      'Quy định thủ tục đánh giá đáp ứng GMP của cơ sở sản xuất nước ngoài (đánh giá hồ sơ, thừa nhận GMP EU/PIC/S/FDA/EMA/PMDA hoặc kiểm tra thực tế) — điều kiện tiên quyết trước khi được cấp SĐK thuốc nhập khẩu.',
-      'Làm rõ quyền và phạm vi hoạt động của doanh nghiệp có vốn đầu tư nước ngoài (FIE) trong phân phối và đăng ký thuốc.',
+      'Quy định thủ tục đánh giá đáp ứng GMP của cơ sở sản xuất nước ngoài (thừa nhận GMP EU/PIC/S/FDA/EMA/PMDA, thẩm định hồ sơ hoặc kiểm tra thực tế) — điều kiện tiên quyết trước khi được cấp SĐK thuốc nhập khẩu.',
+      'Chương V quy định chi tiết về đăng ký lưu hành dược liệu, tá dược, vỏ nang.',
       'Đồng bộ hóa thủ tục công bố, kê khai giá thuốc sau khi được cấp số đăng ký lưu hành.',
     ],
     beginnerTip:
@@ -91,57 +399,27 @@ export const REGULATIONS: RegulationDoc[] = [
   {
     id: 'tt-12-2025',
     code: '12/2025/TT-BYT',
-    title: 'Thông tư quy định việc đăng ký lưu hành thuốc, nguyên liệu làm thuốc',
+    title: 'Thông tư quy định việc đăng ký lưu hành thuốc, nguyên liệu làm thuốc (Khung nền tảng 2025)',
     issuer: 'Bộ Y tế',
     issuedDate: '16/05/2025',
     effectiveDate: '01/07/2025',
     scope: 'tan-duoc',
-    scopeLabel: 'Tân dược · Dược liệu · Sinh phẩm',
-    status: 'hieu-luc',
-    statusLabel: 'Khung nền tảng 2025',
-    replaces: 'Thay thế Thông tư 08/2022/TT-BYT',
+    scopeLabel: 'Đã thay thế bởi TT 32/2026',
+    status: 'huong-dan',
+    statusLabel: 'Tham chiếu chuyển tiếp',
+    replaces: 'Từng thay thế TT 08/2022/TT-BYT; nay được thay thế bởi TT 32/2026/TT-BYT từ 01/10/2026',
     summary:
-      'Thông tư trụ cột quy định chi tiết cấu trúc hồ sơ ACTD, biểu mẫu, quy trình thẩm định, phân loại thay đổi lớn/nhỏ (Phụ lục II), gia hạn và cấp mới GĐKLH đối với thuốc hóa dược, thuốc dược liệu, vắc-xin, sinh phẩm và nguyên liệu làm thuốc.',
+      'Thông tư bản lề triển khai Luật Dược 44/2024/QH15 trong giai đoạn 01/07/2025 – 30/09/2026. Vẫn cần nắm vững để xử lý các hồ sơ chuyển tiếp nộp trước 01/10/2026 và so sánh các điểm thay đổi sang TT 32/2026/TT-BYT.',
     applicableTo: [
-      'Thuốc hóa dược (tân dược): thuốc mới, thuốc generic',
-      'Thuốc dược liệu (thuộc Cục Quản lý Dược tiếp nhận)',
-      'Vắc-xin, sinh phẩm, sinh phẩm tương tự (biosimilar)',
-      'Nguyên liệu làm thuốc (dược chất, tá dược, vỏ nang)',
+      'Hồ sơ chuyển tiếp đã nộp trong giai đoạn 01/07/2025 – 30/09/2026 tại Cục Quản lý Dược',
     ],
     keyTakeaways: [
-      'Áp dụng triệt để cấu trúc Hồ sơ kỹ thuật chung ASEAN (ACTD) gồm 4 phần: Phần I (Hành chính), Phần II (Chất lượng), Phần III (Tiền lâm sàng), Phần IV (Lâm sàng).',
-      'Phụ lục II phân loại chi tiết Thay đổi lớn (MaV), Thay đổi nhỏ cần phê duyệt trước (MiV-PA) và Thay đổi nhỏ chỉ yêu cầu thông báo (MiV-N).',
-      'Quy định thời hạn thẩm định: tối đa 12 tháng với hồ sơ cấp mới, tối đa 03 tháng với hồ sơ gia hạn và thay đổi/bổ sung cần thẩm định.',
-      'Giới hạn thời hạn nộp bổ sung hồ sơ tối đa 06 tháng kể từ ngày Cục Quản lý Dược ký công văn yêu cầu sửa đổi, bổ sung.',
+      'Đặt nền móng cấu trúc ACTD 4 phần và phân loại thay đổi lớn/nhỏ Phụ lục II (MaV, MiV-PA, MiV-N) theo Luật Dược sửa đổi.',
+      'Quy định thời hạn thẩm định: tối đa 12 tháng cấp mới, tối đa 03 tháng gia hạn & TĐBS; thời hạn bổ sung tối đa 06 tháng.',
+      'Hồ sơ nộp theo TT 12/2025 trước 01/10/2026 vẫn tiếp tục giải quyết hoặc được áp dụng TT 32/2026 nếu thuận lợi hơn.',
     ],
     beginnerTip:
-      'Đây là "kinh thánh" của dân làm RA Tân dược. Bạn cần tải kèm toàn bộ các Phụ lục (nhất là Phụ lục I về yêu cầu hồ sơ ACTD và Phụ lục II về phân loại thay đổi lớn/nhỏ).',
-  },
-  {
-    id: 'tt-32-2026',
-    code: '32/2026/TT-BYT',
-    title: 'Thông tư cập nhật quy định chi tiết đăng ký lưu hành thuốc hóa dược, vắc-xin, sinh phẩm, thuốc dược liệu và nguyên liệu',
-    issuer: 'Bộ Y tế',
-    issuedDate: '29/07/2026',
-    effectiveDate: '01/10/2026',
-    scope: 'tan-duoc',
-    scopeLabel: 'Cập nhật mới nhất 2026',
-    status: 'hieu-luc',
-    statusLabel: 'Đang có hiệu lực',
-    replaces: 'Cập nhật và thay thế các quy định trước đó tại TT 12/2025/TT-BYT',
-    summary:
-      'Bản cập nhật mới nhất năm 2026 tiếp tục hoàn thiện chuẩn hóa hồ sơ điện tử trên Cổng Dịch vụ công Bộ Y tế, siết chặt kiểm soát chất lượng Phần II ACTD (tạp chất, độ ổn định) và cập nhật biểu mẫu hành chính đồng bộ với dữ liệu quốc gia.',
-    applicableTo: [
-      'Tất cả hồ sơ đăng ký nộp mới, gia hạn, thay đổi bổ sung từ ngày 01/10/2026 tại Cục Quản lý Dược',
-    ],
-    keyTakeaways: [
-      'Cập nhật hệ thống biểu mẫu điện tử mới trên Cổng DVC Bộ Y tế và Hệ thống một cửa quốc gia.',
-      'Chuẩn hóa yêu cầu nộp hồ sơ theo cả chuẩn ACTD và ICH-CTD (linh hoạt hơn với thuốc nhập khẩu từ Mỹ/EU/Nhật Bản).',
-      'Siết chặt tính đồng bộ giữa tiêu chuẩn chất lượng, kiểm soát tạp chất nguy cơ (như Nitrosamine) và dữ liệu độ ổn định vùng khí hậu IVb.',
-      'Rút gọn thủ tục cập nhật thông tin an toàn trên tờ hướng dẫn sử dụng theo khuyến cáo dược cảnh giác.',
-    ],
-    beginnerTip:
-      'Luôn kiểm tra ngày nộp hồ sơ để dùng đúng bộ biểu mẫu mới nhất! Nộp nhầm mẫu đơn của Thông tư cũ (như mẫu 08/2022) là lỗi bị trả hồ sơ ngay từ khâu tiếp nhận.',
+      'Trong CV hoặc phỏng vấn, hiểu rõ lộ trình chuyển đổi 08/2022 → 12/2025 → 32/2026 chứng tỏ bạn thực sự theo sát pháp luật ngành dược!',
   },
   {
     id: 'tt-29-2025',
@@ -151,26 +429,24 @@ export const REGULATIONS: RegulationDoc[] = [
     issuedDate: '01/07/2025',
     effectiveDate: '01/07/2025',
     scope: 'co-truyen',
-    scopeLabel: 'Thuốc cổ truyền · Vị thuốc · Dược liệu',
+    scopeLabel: 'Thuốc cổ truyền (đến 28/02/2027)',
     status: 'hieu-luc',
-    statusLabel: 'Đang có hiệu lực',
-    replaces: 'Thay thế TT 21/2018/TT-BYT, TT 39/2021/TT-BYT và TT 54/2024/TT-BYT',
+    statusLabel: 'Hiệu lực đến 28/02/2027',
+    replaces: 'Thay thế TT 21/2018 & 39/2021; sẽ được thay thế bởi TT 68/2026/TT-BYT từ 01/03/2027',
     summary:
-      'Văn bản chuyên biệt điều chỉnh toàn bộ hoạt động đăng ký lưu hành tại Cục Quản lý Y, Dược cổ truyền đối với thuốc cổ truyền, vị thuốc cổ truyền và dược liệu. Chuẩn hóa ký hiệu số đăng ký mới (TCT, VNCT, VCT, DL) và quy tắc miễn thử lâm sàng.',
+      'Văn bản chuyên biệt đang áp dụng đến hết 28/02/2027 tại Cục Quản lý Y, Dược cổ truyền đối với thuốc cổ truyền (TCT/VNCT), vị thuốc cổ truyền (VCT) và dược liệu (DL).',
     applicableTo: [
       'Thuốc cổ truyền sản xuất trong nước (TCT) và nhập khẩu (VNCT)',
-      'Vị thuốc cổ truyền (VCT)',
-      'Dược liệu lưu hành độc lập (DL)',
+      'Vị thuốc cổ truyền (VCT) và Dược liệu lưu hành độc lập (DL)',
     ],
     keyTakeaways: [
-      'Không dùng mẫu ACTD của tân dược mà chia rõ thành: Trang bìa/Mục lục → Phần Hồ sơ hành chính → Phần Hồ sơ kỹ thuật (Chất lượng, An toàn, Hiệu quả).',
+      'Chia cấu trúc riêng: Trang bìa/Mục lục → Phần Hồ sơ hành chính → Phần Hồ sơ kỹ thuật (Chất lượng, An toàn, Hiệu quả).',
       'Miễn nộp bản sao giấy tờ pháp lý (GMP, ĐĐKKDD) nếu dữ liệu đã công bố trên Cổng thông tin điện tử Bộ Y tế.',
-      'Quy định minh bạch tiêu chí miễn thử lâm sàng (bài thuốc cổ phương trong y văn Hải Thượng Lãn Ông, Tuệ Tĩnh, Dược điển; hoặc thuốc tương tự đã cấp SĐK trước 01/01/2017).',
-      'Siết chặt minh bạch nguồn gốc tá dược, vỏ nang và bán thành phẩm cao dược liệu.',
+      'Quy định minh bạch tiêu chí miễn thử lâm sàng (bài thuốc cổ phương kinh điển hoặc tương tự SĐK trước 01/01/2017).',
       'Giới hạn tối đa 02 lần sửa đổi, bổ sung; thời hạn hoàn thiện mỗi lần tối đa 06 tháng kể từ ngày thông báo.',
     ],
     beginnerTip:
-      'Điểm phân biệt cực quan trọng: Thuốc cổ truyền nộp tại Cục Quản lý Y, Dược cổ truyền theo TT 29/2025; còn Thuốc dược liệu (chiết xuất hiện đại, không bào chế theo lý luận y học cổ truyền) lại nộp tại Cục Quản lý Dược theo TT 12/2025 & 32/2026!',
+      'Điểm phân biệt cực quan trọng: Thuốc cổ truyền nộp tại Cục QLYDCT (TT 29/2025 → TT 68/2026); còn Thuốc dược liệu nộp tại Cục QLD (TT 32/2026)!',
   },
   {
     id: 'tt-01-2018-vbhn',
@@ -273,30 +549,5 @@ export const REGULATIONS: RegulationDoc[] = [
     ],
     beginnerTip:
       'Rất nhiều hồ sơ bị dừng thẩm định vì nộp CPP "có phép lưu hành" nhưng ô "is this product actually on the market?" lại tích "No" mà không có giải trình hợp lệ!',
-  },
-  {
-    id: 'cv-tmm-co-truyen',
-    code: 'Công văn hướng dẫn Cục QLYDCT (TMM)',
-    title: 'Hướng dẫn chuẩn hóa hồ sơ thuốc cổ truyền, truy xuất nguồn gốc dược liệu và cao bán thành phẩm',
-    issuer: 'Cục Quản lý Y, Dược cổ truyền — Bộ Y tế',
-    issuedDate: 'Cập nhật 2025–2026',
-    effectiveDate: 'Áp dụng hiện hành',
-    scope: 'cong-van',
-    scopeLabel: 'Công văn thực thi TMM',
-    status: 'huong-dan',
-    statusLabel: 'Hướng dẫn thực hành',
-    summary:
-      'Các văn bản hướng dẫn doanh nghiệp chuyển đổi biểu mẫu từ Thông tư 21/2018 sang Thông tư 29/2025/TT-BYT, quy định về chứng minh nguồn gốc dược liệu hợp pháp, kiểm nghiệm chỉ tiêu giới hạn kim loại nặng, dư lượng thuốc bảo vệ thực vật và aflatoxin.',
-    applicableTo: [
-      'Cơ sở sản xuất thuốc cổ truyền đạt GMP-WHO thuốc cổ truyền',
-      'Cơ sở đăng ký vị thuốc cổ truyền, dược liệu',
-    ],
-    keyTakeaways: [
-      'Tài liệu chứng minh nguồn gốc dược liệu đầu vào: hợp đồng mua bán từ cơ sở đủ điều kiện kinh doanh dược liệu, giấy chứng nhận GACP-WHO (nếu công bố), phiếu kiểm nghiệm của lô dược liệu.',
-      'Nếu sử dụng cao bán thành phẩm mua từ nhà máy khác, phải kèm tài liệu pháp lý GMP của nhà sản xuất cao và tiêu chuẩn chất lượng cao (tỷ lệ chiết xuất, dung môi chiết, hàm ẩm, hoạt chất đánh dấu).',
-      'Cách ghi công năng, chủ trị trên nhãn thuốc cổ truyền phải bám sát thuật ngữ Y học cổ truyền, không được tự ý "tây y hóa" chỉ định nếu không có thử nghiệm lâm sàng.',
-    ],
-    beginnerTip:
-      'Lỗi kinh điển của người mới làm hồ sơ thuốc cổ truyền: viết chỉ định theo kiểu Tây y (ví dụ "điều trị tăng huyết áp độ 2") thay vì công năng chủ trị Y học cổ truyền ("bình can tiềm dương, hỗ trợ giảm triệu chứng đau đầu, chóng mặt do can dương thượng亢").',
   },
 ];

@@ -4,9 +4,12 @@ import { Menu, X } from 'lucide-react';
 export type NavSectionId =
   | 'tong-quan'
   | 'van-ban'
+  | 'ich-phap-ly'
   | 'phan-loai'
+  | 'ho-so-mau'
   | 'cau-truc'
   | 'bo-sung'
+  | 'cv-phong-van'
   | 'thuc-hanh';
 
 interface NavbarProps {
@@ -15,11 +18,13 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS: { id: NavSectionId; label: string }[] = [
-  { id: 'van-ban', label: 'Văn bản' },
+  { id: 'van-ban', label: 'Luật & So sánh' },
+  { id: 'ich-phap-ly', label: 'ICH & Pháp lý' },
   { id: 'phan-loai', label: 'Phân loại' },
+  { id: 'ho-so-mau', label: 'Hồ sơ mẫu' },
   { id: 'cau-truc', label: 'Cấu trúc' },
-  { id: 'bo-sung', label: 'Lỗi bổ sung' },
-  { id: 'thuc-hanh', label: 'Thực hành' },
+  { id: 'cv-phong-van', label: 'CV & PV' },
+  { id: 'thuc-hanh', label: 'Bài tập & AI' },
 ];
 
 interface ExtendedNavbarProps extends NavbarProps {
@@ -59,10 +64,10 @@ export const Navbar: React.FC<ExtendedNavbarProps> = ({
           Sổ Tay RA Dược
         </button>
 
-        {/* Zone 2: 5 concise single-line text nav links */}
+        {/* Zone 2: concise single-line text nav links */}
         <nav
           aria-label="Điều hướng chính"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+          className="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -104,7 +109,7 @@ export const Navbar: React.FC<ExtendedNavbarProps> = ({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
             aria-expanded={mobileOpen}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -113,7 +118,7 @@ export const Navbar: React.FC<ExtendedNavbarProps> = ({
 
       {/* Mobile Navigation Panel */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+        <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (

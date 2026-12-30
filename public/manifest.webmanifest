@@ -1,0 +1,10 @@
+{
+  "name": "Sổ Tay RA Dược — Học Đăng Ký Thuốc Việt Nam",
+  "short_name": "RA Dược",
+  "description": "Website & App học Đăng ký lưu hành thuốc tại Việt Nam: TT 32/2026, TT 68/2026, ICH Q3A/Q3B/Q6A/Q6B/CTD, Hồ sơ mẫu thực tế, CV & Phỏng vấn RA.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "lang": "vi"
+}
