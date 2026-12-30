@@ -1,0 +1,6 @@
+{
+  "name": "Sổ Tay RA Dược",
+  "description": "Nền tảng học tập và tra cứu thực hành đăng ký lưu hành thuốc tại Việt Nam: tổng hợp thông tư, công văn hiện hành, phân loại hồ sơ tân dược, cổ truyền, dược liệu, sinh phẩm và cẩm nang xử lý công văn bổ sung.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
